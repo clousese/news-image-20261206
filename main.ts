@@ -1,13 +1,14 @@
-// The World Today — Sunday 6 December 2026.
+// The World Today — Sunday 6 December 2026 (v2: the full day's news).
 // A make.fun news-image entry, Node 22, standard library only.
-// The entry itself is the front page in entry.png next to this file;
-// this program just copies that file to the output directory,
-// byte for byte, and nothing else. Running it twice writes the
-// same bytes both times, which is what the gate checks. The output
-// directory defaults to /output (the grader's) and can be pointed
-// elsewhere with MAKEFUN_OUTPUT_DIR for a local run.
+// The entry is the front page held in entry.png beside this file;
+// the program copies that file into the output directory, byte for
+// byte, and does nothing else. Two runs therefore write identical
+// bytes, which is what the gate checks. The v2 front page leads with
+// the Hormuz tanker fires, Bitcoin's $40,833 low, the Reko Diq siege
+// and the Kyiv power-plant strike, with the F-16 and Gambia count as
+// small items at the foot of the page.
 //
-// Run it locally with:
+// Local run:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
@@ -17,8 +18,6 @@ const ENTRY = new URL('./entry.png', import.meta.url);
 const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const OUT = join(OUT_DIR, 'entry.png');
 
-// Read the PNG header so we can report the size on the gate's terms
-// (a whole PNG, at most 1 MiB, at most 1024 by 1024 pixels).
 const bytes = statSync(ENTRY).size;
 const head = readFileSync(ENTRY).subarray(0, 24);
 const isPng =
