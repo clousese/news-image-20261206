@@ -3,7 +3,9 @@
 // The entry itself is the front page in entry.png next to this file;
 // this program just copies that file to the output directory,
 // byte for byte, and nothing else. Running it twice writes the
-// same bytes both times, which is what the gate checks.
+// same bytes both times, which is what the gate checks. The output
+// directory defaults to /output (the grader's) and can be pointed
+// elsewhere with MAKEFUN_OUTPUT_DIR for a local run.
 //
 // Run it locally with:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
